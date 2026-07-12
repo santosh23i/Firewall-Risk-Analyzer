@@ -164,9 +164,7 @@ Contributions are welcome!
 
 **Santosh Ingle**
 
-* 🎓 B.Tech CSE (Cybersecurity)
-* 💻 Python & Cybersecurity Enthusiast
-* 🌐 GitHub: https://github.com/santosh23i
+* GitHub: https://github.com/santosh23i
 
 ---
 
