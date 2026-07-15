@@ -91,7 +91,7 @@ All results are displayed through a simple Tkinter interface for easy interpreta
 Clone the repository:
 
 ```bash
-git clone https://github.com/santosh23i/FirewallRiskAnalyzer.git
+git clone https://github.com/santosh23i/Firewall-Risk-Analyzer
 cd FirewallRiskAnalyzer
 ```
 
