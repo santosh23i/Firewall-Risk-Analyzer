@@ -2,7 +2,7 @@
 
 # 🛡️ Firewall Risk Analyzer
 
-### *Midnight Shield — Pure Python & Tkinter Security Dashboard*
+### *Pure Python & Tkinter Security Dashboard*
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  A beginner-friendly Python cybersecurity application that monitors <strong>Firewall Rules & Logs</strong>, <strong>Live Network Connections</strong>, <strong>Open Ports</strong>, and <strong>DNS-Resolved Websites</strong> — translating everything into plain English through a sleek <strong>Midnight Shield</strong> Tkinter dashboard.
+  A beginner-friendly Python cybersecurity application that monitors <strong>Firewall Rules & Logs</strong>, <strong>Live Network Connections</strong>, <strong>Open Ports</strong>, and <strong>DNS-Resolved Websites</strong> — translating everything into plain English through a sleek dark Tkinter dashboard.
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 ## 📖 Overview
 
-**Firewall Risk Analyzer** (*Midnight Shield*) is an educational cybersecurity desktop application built in pure Python with zero third-party packages. It brings together firewall inspection, live socket monitoring, port risk analysis, and reverse-DNS website tracking in one easy-to-read interface.
+**Firewall Risk Analyzer** is an educational cybersecurity desktop application built in pure Python with zero third-party packages. It brings together firewall inspection, live socket monitoring, port risk analysis, and reverse-DNS website tracking in one easy-to-read interface.
 
 Instead of showing confusing raw terminal dumps, the analyzer scores your current security posture from **0 to 100** and tells you in **simple, beginner-friendly English** what your firewall and network are doing, which websites are being accessed, why a port might be risky, and how to fix it.
 
@@ -42,7 +42,7 @@ Instead of showing confusing raw terminal dumps, the analyzer scores your curren
 
 ## ✨ Features
 
-* 🖥️ **Midnight Shield Tkinter GUI** — Dark cybersecurity dashboard built strictly with standard-library `tkinter`, `tkinter.ttk`, and `tk.Canvas` (KPI cards, live semi-circular Risk Gauge, color-coded tables, and scrollbars).
+* 🖥️ **Interactive Dark Tkinter GUI** — Modern dark cybersecurity dashboard built strictly with standard-library `tkinter`, `tkinter.ttk`, and `tk.Canvas` (KPI cards, live semi-circular Risk Gauge, color-coded tables, and scrollbars).
 * 🔥 **Multi-Firewall Inspection** — Checks status, rules, and packet logs across `ufw`, `firewalld`, `iptables`, and `nftables`, plus `/var/log/ufw.log`, `/var/log/kern.log`, `/var/log/syslog`, and `journalctl`.
 * 🌐 **Live Network Activity Monitor** — Lists active TCP/UDP connections, listening sockets, connection states, local/remote endpoints, and application names via `ss`.
 * 🔍 **DNS Lookup & Website Tracking** — Connects to your system DNS (`/etc/resolv.conf`), `8.8.8.8`, `1.1.1.1`, `9.9.9.9`, or a custom DNS server to translate remote IPs into readable website and domain names.
@@ -97,7 +97,7 @@ Firewall-Risk-Analyzer/
 │
 ├── README.md               # Project documentation
 ├── main.py                 # Application entry point
-├── gui.py                  # Midnight Shield pure-Tkinter user interface
+├── gui.py                  # Pure-Tkinter graphical user interface
 ├── dns_lookup.py           # Connects to DNS servers to resolve remote IPs into websites
 ├── network_monitor.py      # Reads active TCP/UDP connections & listening sockets via ss
 ├── port_scanner.py         # Scans local TCP ports and checks network exposure
@@ -121,7 +121,7 @@ Queries your selected DNS server (`/etc/resolv.conf`, `8.8.8.8`, `1.1.1.1`, `9.9
 ### 4️⃣ Plain-English Risk Assessment (`risk_engine.py`)
 Combines firewall status, open ports, active connections, and log events into a transparent **0–100 Risk Score** and writes clear advisor cards explaining what is safe, what needs attention, and what to fix.
 
-### 5️⃣ Midnight Shield Dashboard (`gui.py`)
+### 5️⃣ Graphical Security Dashboard (`gui.py`)
 Displays the live Risk Gauge, KPI summary cards, advisor notes, searchable/filterable tables, row inspector popup, and report exporter without freezing the interface.
 
 ---

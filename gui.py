@@ -1,6 +1,6 @@
 """
 gui.py
-Option 1: Midnight Shield (Dark Cyber SOC Dashboard)
+Dark Cyber Dashboard UI for Firewall Risk Analyzer.
 Built purely with standard-library tkinter, tkinter.ttk, and tk.Canvas.
 Code is written cleanly and simply so Python beginners can easily understand it.
 """
@@ -16,7 +16,7 @@ from port_scanner import collect_open_ports
 from risk_engine import analyze_all, build_text_report
 
 
-# Color palette for Midnight Shield
+# Dark color palette for the dashboard UI
 BG_MAIN = "#0B1120"
 BG_HEADER = "#0F172A"
 BG_CARD = "#111827"
@@ -112,14 +112,14 @@ def get_score_color(score):
 
 
 def configure_dark_styles(root):
-    """Configure ttk Treeview and Scrollbar styles for the dark Midnight Shield look."""
+    """Configure ttk Treeview and Scrollbar styles for the dark dashboard look."""
     style = ttk.Style(root)
     style.theme_use("clam")
 
     # Remove the default bright border around Treeview
-    style.layout("Midnight.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
+    style.layout("Dark.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
     style.configure(
-        "Midnight.Treeview",
+        "Dark.Treeview",
         background=BG_CARD,
         foreground=TEXT_PRIMARY,
         fieldbackground=BG_CARD,
@@ -128,7 +128,7 @@ def configure_dark_styles(root):
         font=("DejaVu Sans", 9),
     )
     style.configure(
-        "Midnight.Treeview.Heading",
+        "Dark.Treeview.Heading",
         background="#1E293B",
         foreground=TEXT_SUBTLE,
         borderwidth=0,
@@ -137,17 +137,17 @@ def configure_dark_styles(root):
         padding=(8, 7),
     )
     style.map(
-        "Midnight.Treeview",
+        "Dark.Treeview",
         background=[("selected", "#1E3A5F")],
         foreground=[("selected", "#FFFFFF")],
     )
     style.map(
-        "Midnight.Treeview.Heading",
+        "Dark.Treeview.Heading",
         background=[("active", "#283548")],
     )
 
     style.configure(
-        "Midnight.Vertical.TScrollbar",
+        "Dark.Vertical.TScrollbar",
         background="#1E293B",
         troughcolor=BG_CARD,
         bordercolor=BG_CARD,
@@ -157,11 +157,11 @@ def configure_dark_styles(root):
 
 
 class FirewallRiskApp:
-    """Main Midnight Shield GUI application class."""
+    """Main Firewall Risk Analyzer GUI application class."""
 
     def __init__(self, root):
         self.root = root
-        self.root.title("Firewall Risk Analyzer - Midnight Shield")
+        self.root.title("Firewall Risk Analyzer")
         self.root.geometry("1380x760")
         self.root.minsize(1140, 660)
         self.root.configure(bg=BG_MAIN)
@@ -207,7 +207,7 @@ class FirewallRiskApp:
         ).pack(anchor="w")
         tk.Label(
             left_box,
-            text="Midnight Shield  •  Live Firewall & Network Activity Monitor",
+            text="Live Firewall, Port & Network Activity Monitor",
             bg=BG_HEADER,
             fg=ACCENT_CYAN,
             font=("DejaVu Sans", 9),
@@ -457,12 +457,12 @@ class FirewallRiskApp:
         self.table_frame = tk.Frame(self.content_area, bg=BG_CARD)
         self.table_frame.pack(fill="both", expand=True)
 
-        self.tree = ttk.Treeview(self.table_frame, show="headings", style="Midnight.Treeview")
+        self.tree = ttk.Treeview(self.table_frame, show="headings", style="Dark.Treeview")
         self.tree_scroll = ttk.Scrollbar(
             self.table_frame,
             orient="vertical",
             command=self.tree.yview,
-            style="Midnight.Vertical.TScrollbar",
+            style="Dark.Vertical.TScrollbar",
         )
         self.tree.configure(yscrollcommand=self.tree_scroll.set)
         self.tree.pack(side="left", fill="both", expand=True)
@@ -495,7 +495,7 @@ class FirewallRiskApp:
             self.report_frame,
             orient="vertical",
             command=self.report_text.yview,
-            style="Midnight.Vertical.TScrollbar",
+            style="Dark.Vertical.TScrollbar",
         )
         self.report_text.configure(yscrollcommand=self.report_scroll.set)
         self.report_text.pack(side="left", fill="both", expand=True)
@@ -983,7 +983,7 @@ class FirewallRiskApp:
                 )
 
     def on_row_double_click(self, _event):
-        """Open a clean Midnight-themed detail window explaining the clicked row."""
+        """Open a clean dark-themed detail window explaining the clicked row."""
         selected = self.tree.selection()
         if not selected:
             return
@@ -1048,7 +1048,7 @@ class FirewallRiskApp:
 
 
 def launch_gui():
-    """Start the Midnight Shield Tkinter window."""
+    """Start the Firewall Risk Analyzer Tkinter window."""
     root = tk.Tk()
     FirewallRiskApp(root)
     root.mainloop()
